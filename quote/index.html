@@ -302,6 +302,35 @@ body.manager-mode #manager{max-width:none;padding-bottom:42px}
 #ppOut>.planPick:not(:has(~ .planPick)):not(.planPick ~ .planPick){width:100%!important;display:block}
 #manager #mgrPlan .planPick #ppBest{background:var(--mint)}
 #wbInputTitle,#wbGoalTitle{scroll-margin-top:103px}
+#ppOut{scroll-margin-top:110px}
+#manager .wb-profit-bar{display:flex;align-items:center;flex-wrap:wrap;padding:13px 18px;gap:8px 16px}
+.wb-profit-options,.pp-goal,.wb-li-field,#wbPresets{display:flex;align-items:center;gap:10px}
+.wb-profit-options,.pp-goal{flex-wrap:wrap}
+#manager .wb-profit-options label,#manager #mgrForm .pp-goal label{font-size:14px;font-weight:650;margin:0;color:var(--ink)}
+.wb-li-field{padding-right:8px;gap:3px;background:#fafcfd;border:1px solid #afc6cd;border-radius:7px;color:#466579;font-size:13px}
+#manager #wbTarget{background:none;border:0;width:72px;padding:6px 8px;font-size:16px;font-weight:650}
+#wbPresets{gap:5px}
+#manager #wbPresets button{padding:5px 9px;background:#f1f5f8;min-height:32px}
+#manager #wbPresets button[aria-pressed=true]{background:var(--mint);color:white}
+#wbEstimate{font-size:13px;color:#426070}
+#manager #wbToPlan{margin-left:auto;color:var(--mint)}
+.pp-goal{background:#edf8f5;border-radius:9px;padding:14px}
+#manager #mgrForm #ppT{width:110px;font-size:16px;background:white;font-weight:bold}
+#ppMonthly{color:#006457}
+@media(max-width:860px){
+ #manager .wb-profit-bar{width:100%;order:-4;padding:12px;gap:8px}
+ #wbPresets{flex:1}
+ #manager #wbPresets button{flex:1}
+}
+@media(max-width:540px){
+ .wb-profit-options{width:100%;gap:7px}
+ #wbPresets{flex-basis:100%}
+ #manager #wbToPlan{position:absolute;top:18px;right:10px;font-size:12px}
+ #manager .wb-profit-bar{position:relative}
+ #manager #wbTarget{width:61px}
+ #wbEstimate{font-size:12px}
+}
+@media(max-width:359px){#manager #wbToPlan{position:static}}
 @media(max-width:860px){
  #wbMobileResult:not(:empty){display:block;font-weight:650;padding:10px;background:#f3f7fa;border-radius:7px;margin:10px 0}
  .wb-equation{gap:16px}
@@ -324,7 +353,7 @@ body.manager-mode #manager{max-width:none;padding-bottom:42px}
 <div class="row"><div><label for="otherCost">其他费用合计（元，选填）</label><input id="otherCost" type="number" min="0" placeholder="例如偏差费用、服务成本"></div><div id="weightVolumePanel" hidden><label for="weightVolume">本次预计总电量（度）</label><input id="weightVolume" type="number" min="0" placeholder="相对权重模式下填写"></div></div>
 <p class="muted">采购成本与套餐电能量收入使用同一结算口径。填写市场月均价后应用 85%–110% 套餐限价，留空时显示限价前利润。</p>
 <div id="profitMessage" class="muted" aria-live="polite"></div>
-<div class="metrics"><div class="metric">预计利润<strong id="profitTotal">—</strong><small>元 · 扣除已填其他费用</small></div><div class="metric">每度预计利润<strong id="profitUnit">—</strong><small>元/度</small></div><div class="metric">采购成本均价<strong id="costAverage">—</strong><small>元/兆瓦时</small></div></div>
+<div class="metrics"><div class="metric">预计利润<strong id="profitTotal">—</strong><small>元 · 扣除已填其他费用</small></div><div class="metric">每度预计利润<strong id="profitUnit">—</strong><small>厘/度</small></div><div class="metric">采购成本均价<strong id="costAverage">—</strong><small>元/兆瓦时</small></div></div>
 <table><tbody><tr><td>本次总电量</td><td id="profitVolume">—</td></tr><tr><td>预计电能量收入</td><td id="profitRevenue">—</td></tr><tr><td>预计采购支出</td><td id="profitPurchase">—</td></tr><tr><td>已填其他费用</td><td id="profitOther">—</td></tr></tbody></table>
 <p class="muted">结果为已填项目下的情景利润，尚未计入未填成本、税费及最终适用的收益分享。修改报价会自动重算。</p></section><section class="card"><div class="split"><h2>套餐测算结果</h2><span class="tag" id="mode">自动反推固定价</span></div><div id="error" hidden class="error"></div><div class="metrics"><div class="metric">套餐参考价<strong id="quote">—</strong><small>元/度 · 限价前</small></div><div class="metric">客户加权实时价<strong id="spot">—</strong><small>元/兆瓦时</small></div><div class="metric">固定分项加权价<strong id="fixed">—</strong><small>元/兆瓦时</small></div></div><p id="limit" class="muted"></p><p id="margin" class="muted"></p><button id="lock">锁定当前固定价</button><button id="unlock" class="secondary">恢复自动反推</button><button id="download" class="secondary">导出报价 CSV</button><button id="copyQuote" class="secondary">复制报价摘要</button><textarea id="quoteSummary" readonly hidden aria-label="报价摘要，可长按复制"></textarea><p class="muted">锁定后修改现货、电量或 X/Y/Z，观察同一张固定价表下的套餐变化。自动模式会重新倒算固定价以接近目标。</p><svg id="chart" viewBox="0 0 750 200" role="img" aria-label="24小时实时参考价与固定分项价格曲线"></svg><div class="legend">蓝色 · 实时参考价　绿色 · 固定分项价格</div></section><section class="card"><h2>固定价锁定时，现货变化的影响</h2><table><thead><tr><th>实时价整体变化</th><th>套餐价（元/度）</th><th>应用月度限价</th></tr></thead><tbody id="stress"></tbody></table><p class="muted">保持当前固定价、中长期价及电量曲线，单独调整实时价。限价使用填写的同一个月度市场均价。</p></section><section class="card"><h2>24 小时报价明细</h2><div class="scroll"><table><thead><tr><th>时段</th><th>电量 / 权重</th><th>用电占比</th><th>实时参考价</th><th>固定分项价</th><th>套餐价</th></tr></thead><tbody id="hours"></tbody></table></div><p class="muted">价格单位均为元/兆瓦时。套餐价 = X×中长期价 + Y×实时价 + Z×固定分项价 + 浮动价差。</p></section></div></div><footer class="muted">参考源：历史参考， 2026 年 1–10 月 304 天实时数据，各小时算术平均，全时段均价 355.97 元/兆瓦时。本次未重新读取 F 盘。<br>示例曲线为 2026 年 6–9 月历史负荷分布估算。采用 2027 年正式通知比例及 85%–110% 月度套餐限价，实际以正式规则和平台合同为准。电能量报价不含峰谷浮动及其他费用。采购价差尚未扣除其他成本与收益分享。<br>所有计算在本机浏览器完成。曲线和报价只在本页使用，刷新会恢复示例。</footer></main><script>
 const REF={"spot": [524.6113322368421, 482.8229572368421, 494.30507894736843, 469.84074671052633, 449.367, 451.11885197368423, 477.19524013157894, 438.25197697368424, 364.6368157894737, 249.7173782894737, 76.98374342105264, 24.93770394736842, 19.247569078947368, 45.64282894736842, 57.42490460526316, 148.92525986842105, 281.86143421052634, 453.8589144736842, 497.6390986842105, 522.6963815789474, 516.2660921052632, 512.4851710526316, 503.64099671052634, 479.7079901315789], "volume": [1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000], "volumeTotal": 24000, "days": 304, "spotAvg": 355.966061129386};
@@ -332,7 +361,7 @@ const $=id=>document.getElementById(id);let loads=[...REF.volume],locked=null,re
 for(const [key,label]of [['x','X · 中长期'],['y','Y · 实时现货'],['z','Z · 固定分时']]){const block=document.createElement('div');block.innerHTML=`<label class="split">${label}<input aria-label="${label}百分比" id="${key}n" type="number" value="${ratios[key]}" step="1"></label><input aria-label="${label}滑块" id="${key}s" type="range" min="${20}" max="${key==='z'?60:40}" value="${ratios[key]}">`;$('ratios').append(block);for(const suffix of ['n','s'])$(key+suffix).oninput=e=>{ratios[key]=Number(e.target.value);if(key==='z')ratios.y=100-ratios.x-ratios.z;else ratios.z=100-ratios.x-ratios.y;sync();update()}}
 function sync(){for(const k of ['x','y','z'])for(const suffix of ['n','s'])$(k+suffix).value=ratios[k]}
 function fail(msg){$('error').hidden=false;$('error').textContent=msg;result=null;for(const id of ['quote','spot','fixed'])$(id).textContent='—';$('stress').replaceChildren();$('limit').textContent='';$('margin').textContent='';$('chart').replaceChildren();for(const c of document.querySelectorAll('.derived'))c.textContent='—'}
-function update(){try{const x=ratios.x/100,y=ratios.y/100,z=ratios.z/100;const ids=['target','long','spread','shape','round','shift'];if(ids.some(id=>$(id).value.trim()===''))throw Error('请填完整报价参数。');const [target,L,a,shape,step,shift]=ids.map(id=>Number($(id).value));if(![x,y,z,target,L,a,shape,step,shift].every(Number.isFinite)||Math.abs(x+y+z-1)>1e-8||x<.2||x>.4||y<.2||y>.4||z<.2-1e-9||z>.6+1e-9)throw Error('比例超出范围，请调整 X/Y/Z。');if(target<0||step<0||shape<0||shape>100||!(a>=1&&a<=4))throw Error('检查目标价、取整步长、分时幅度和浮动价差（1–4）。');if(loads.length!==24||loads.some(v=>!Number.isFinite(v)||v<0)||loads.reduce((s,v)=>s+v,0)<=0)throw Error('请填写24个非负电量，总量须大于0。');const total=loads.reduce((s,v)=>s+v,0),w=loads.map(v=>v/total),spot=REF.spot.map(v=>v+shift),avg=vs=>vs.reduce((s,v,i)=>s+v*w[i],0),S=avg(spot),base=(target-x*L-y*S-a)/z;const fixed=locked?[...locked]:spot.map(v=>{let raw=base+shape/100*(v-S);return step?Math.round(raw/step)*step:Math.round(raw*100)/100});const prices=spot.map((v,i)=>x*L+y*v+z*fixed[i]+a),P=avg(prices);const M=$('market').value===''?null:Number($('market').value),C=$('cost').value===''?null:Number($('cost').value);if(M!==null&&(!Number.isFinite(M)||M<=0))throw Error('市场月均价请填大于0的数字，或留空。');if(C!==null&&!Number.isFinite(C))throw Error('采购成本请填数字。');const cap=v=>M===null?null:Math.max(.85*M,Math.min(1.1*M,v));result={x,y,z,L,a,loads:[...loads],w,spot,fixed,prices,P,M};$('error').hidden=!fixed.some(v=>v<0);$('error').textContent='生成了负固定价，请核对目标、比例和交易平台允许的价格范围。';$('quote').textContent=(P/1000).toFixed(3);$('spot').textContent=S.toFixed(2);$('fixed').textContent=avg(fixed).toFixed(2);$('mode').textContent=locked?'固定价已锁定':'自动反推固定价';$('limit').textContent=M===null?'填写当月市场均价后显示限价结果。':`当月套餐区间 ${(.85*M/1000).toFixed(3)}–${(1.1*M/1000).toFixed(3)} 元/度，调整后 ${(cap(P)/1000).toFixed(3)} 元/度。`;$('margin').textContent=C===null?'':M===null?'填写市场均价后可计算限价后的采购价差。':`限价后采购价差 ${(cap(P)-C).toFixed(2)} 元/兆瓦时。`;$('stress').innerHTML=[-50,0,50,100].map(d=>`<tr><td>${d>0?'+':''}${d} 元/兆瓦时</td><td>${((P+y*d)/1000).toFixed(3)}</td><td>${M===null?'待填市场均价':(cap(P+y*d)/1000).toFixed(3)}</td></tr>`).join('');for(let i=0;i<24;i++){const row=$('hours').children[i];[w[i]*100,spot[i],fixed[i],prices[i]].forEach((v,k)=>row.children[k+2].textContent=v.toFixed(2)+(k===0?'%':''))}const all=[...spot,...fixed],lo=Math.min(0,...all),hi=Math.max(1,...all),pt=(v,i)=>`${35+i*29},${165-(v-lo)/(hi-lo)*140}`;$('chart').innerHTML=`<path d="M35 25V165H710" fill="none" stroke="#cad8de"/><text x="0" y="20" fill="#667b85" font-size="12">${hi.toFixed(0)}</text><text x="0" y="170" fill="#667b85" font-size="12">${lo.toFixed(0)}</text><polyline points="${spot.map(pt).join(' ')}" fill="none" stroke="#648dac" stroke-width="2"/><polyline points="${fixed.map(pt).join(' ')}" fill="none" stroke="#167b76" stroke-width="3"/>`+[0,6,12,18,23].map(i=>`<text x="${35+i*29}" y="190" font-size="11" fill="#667b85">${i}:00</text>`).join('')}catch(e){fail(e.message)}}
+function update(){try{const x=ratios.x/100,y=ratios.y/100,z=ratios.z/100;const ids=['target','long','spread','shape','round','shift'];if(ids.some(id=>$(id).value.trim()===''))throw Error('请填完整报价参数。');const [target,L,a,shape,step,shift]=ids.map(id=>Number($(id).value));if(![x,y,z,target,L,a,shape,step,shift].every(Number.isFinite)||Math.abs(x+y+z-1)>1e-8||x<.2||x>.4||y<.2||y>.4||z<.2-1e-9||z>.6+1e-9)throw Error('比例超出范围，请调整 X/Y/Z。');if(target<0||step<0||shape<0||shape>100||!(a>=1&&a<=4))throw Error('检查目标价、取整步长、分时幅度和浮动价差（1–4）。');if(loads.length!==24||loads.some(v=>!Number.isFinite(v)||v<0)||loads.reduce((s,v)=>s+v,0)<=0)throw Error('请填写24个非负电量，总量须大于0。');const total=loads.reduce((s,v)=>s+v,0),w=loads.map(v=>v/total),spot=REF.spot.map(v=>v+shift),avg=vs=>vs.reduce((s,v,i)=>s+v*w[i],0),S=avg(spot),base=(target-x*L-y*S-a)/z;const fixed=locked?[...locked]:spot.map(v=>{let raw=base+shape/100*(v-S);return step?Math.round(raw/step)*step:Math.round(raw*100)/100});const prices=spot.map((v,i)=>x*L+y*v+z*fixed[i]+a),P=avg(prices);const M=$('market').value===''?null:Number($('market').value),C=$('cost').value===''?null:Number($('cost').value);if(M!==null&&(!Number.isFinite(M)||M<=0))throw Error('市场月均价请填大于0的数字，或留空。');if(C!==null&&!Number.isFinite(C))throw Error('采购成本请填数字。');const cap=v=>M===null?null:Math.max(.85*M,Math.min(1.1*M,v));result={x,y,z,L,a,loads:[...loads],w,spot,fixed,prices,P,M};$('error').hidden=!fixed.some(v=>v<0);$('error').textContent='生成了负固定价，请核对目标、比例和交易平台允许的价格范围。';$('quote').textContent=(P/1000).toFixed(3);$('spot').textContent=S.toFixed(2);$('fixed').textContent=avg(fixed).toFixed(2);$('mode').textContent=locked?'固定价已锁定':'自动反推固定价';$('limit').textContent=M===null?'填写当月市场均价后显示限价结果。':`当月套餐区间 ${(.85*M/1000).toFixed(3)}–${(1.1*M/1000).toFixed(3)} 元/度，调整后 ${(cap(P)/1000).toFixed(3)} 元/度。`;$('margin').textContent=C===null?'':M===null?'填写市场均价后可计算限价后的采购价差。':`限价后采购价差 ${(cap(P)-C).toFixed(2)} 厘/度。`;$('stress').innerHTML=[-50,0,50,100].map(d=>`<tr><td>${d>0?'+':''}${d} 元/兆瓦时</td><td>${((P+y*d)/1000).toFixed(3)}</td><td>${M===null?'待填市场均价':(cap(P+y*d)/1000).toFixed(3)}</td></tr>`).join('');for(let i=0;i<24;i++){const row=$('hours').children[i];[w[i]*100,spot[i],fixed[i],prices[i]].forEach((v,k)=>row.children[k+2].textContent=v.toFixed(2)+(k===0?'%':''))}const all=[...spot,...fixed],lo=Math.min(0,...all),hi=Math.max(1,...all),pt=(v,i)=>`${35+i*29},${165-(v-lo)/(hi-lo)*140}`;$('chart').innerHTML=`<path d="M35 25V165H710" fill="none" stroke="#cad8de"/><text x="0" y="20" fill="#667b85" font-size="12">${hi.toFixed(0)}</text><text x="0" y="170" fill="#667b85" font-size="12">${lo.toFixed(0)}</text><polyline points="${spot.map(pt).join(' ')}" fill="none" stroke="#648dac" stroke-width="2"/><polyline points="${fixed.map(pt).join(' ')}" fill="none" stroke="#167b76" stroke-width="3"/>`+[0,6,12,18,23].map(i=>`<text x="${35+i*29}" y="190" font-size="11" fill="#667b85">${i}:00</text>`).join('')}catch(e){fail(e.message)}}
 function draw(){ $('hours').innerHTML=loads.map((v,i)=>`<tr><td>${String(i).padStart(2,'0')}:00</td><td><input aria-label="${i}时电量" type="number" min="0" step="any" value="${v}" data-hour="${i}"></td>${'<td class="derived"></td>'.repeat(4)}</tr>`).join('');document.querySelectorAll('[data-hour]').forEach(el=>el.oninput=()=>{loads[+el.dataset.hour]=el.value===''?NaN:Number(el.value);update()});update()}
 $('apply').onclick=()=>{const parts=$('paste').value.trim().split(/[\s,，;；]+/);if(parts.length!==24||parts.some(v=>!Number.isFinite(Number(v)))){fail('请粘贴恰好24个数字。');return}loads=parts.map(Number);draw()};$('sample').onclick=()=>{loads=[...REF.volume];$('unit').value='1';draw()};$('flat').onclick=()=>{loads=Array(24).fill(1);$('unit').value='weight';draw()};$('lock').onclick=()=>{if(result){locked=[...result.fixed];update()}};$('unlock').onclick=()=>{locked=null;update()};for(const id of ['target','long','spread','shape','round','shift','market','cost'])$(id).oninput=update;
 $('download').onclick=()=>{if(!result)return;const r=result,rows=[['客户',$('customer').value],['参考数据','2026年1–10月历史实时均价'],['X',r.x,'Y',r.y,'Z',r.z],['中长期价',r.L,'浮动价差',r.a],['套餐参考价 元/兆瓦时',r.P],['电量单位',$('unit').selectedOptions[0].text],['小时','电量或权重','实时参考价','固定分项价','套餐价'],...r.loads.map((v,i)=>[i,v,r.spot[i],r.fixed[i],r.prices[i]])];const csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v).replace(/^[=+@-]/,"'").replaceAll('"','""')+'"').join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='客户分时报价.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};draw();
@@ -376,7 +405,7 @@ function renderProfit() {
     const fmt=v=>v.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
     $('profitTotal').textContent=fmt(a.profit);
     $('profitTotal').style.color=a.profit<0?'#ac3326':'#146a64';
-    $('profitUnit').textContent=(a.profit/total).toFixed(4);
+    $('profitUnit').textContent=(a.profit*1000/total).toFixed(2);
     $('costAverage').textContent=fmt(a.average);
     $('profitVolume').textContent=fmt(total)+' 度';
     $('profitRevenue').textContent=fmt(a.revenue)+' 元';
@@ -700,12 +729,13 @@ get('copyCustomer').onclick=copy;get('copyQuote').onclick=copy;
 
   globalThis.retailQuoteWord = {quoteWord, loadTemplate, fileName, download};
 })();
-</script><script>// 代表月，金额为元，电量为 kWh，单价为元/MWh
-function planQuote({L,S,M,V,C,E,T,B,A,H,D,U,W,R,shape,spread,spot,loads,x,y,current}) {
- if (![L,S,M,V,C,E,T,B,A,H,D,U,W,shape,spread,x,y,current].every(Number.isFinite) ||
- V<=0||M<=0||W>=M||Math.min(E,T,B,A,H,D,U,W)<0||A+H>100||x<20||x>40||y<20||y>40||spread<1||spread>4)
+</script><script>// V 为度，E 为月费用（元）。当目标利润和准备金以厘/度填写时，数值等于元/MWh。
+function planQuote({L,S,M,V,C,E,targetLi,B,A,H,D,U,W,R,shape,spread,spot,loads,x,y,current}) {
+ if(!Number.isFinite(targetLi)||targetLi<0)throw Error('请填写非负的目标利润（厘/度），允许小数。')
+ if (![L,S,M,V,C,E,B,A,H,D,U,W,shape,spread,x,y,current].every(Number.isFinite) ||
+ V<=0||M<=0||W>=M||Math.min(E,B,A,H,D,U,W)<0||A+H>100||x<20||x>40||y<20||y>40||spread<1||spread>4)
  throw Error('请填全利润参数。采购联动占比合计须≤100%，冲击非负，批发均价须大于其冲击幅度。')
- const v=V/1000,c=C+E/v,t=T/v+B
+ const v=V/1000,c=C+E/v,t=targetLi+B
  const fixedCost=spot.map(p=>shape/100*(p-S))
  const scenarios=[]
  for(const l of [-D,0,D])for(const s of [-U,0,U])for(const m of [-W,0,W]){
@@ -739,26 +769,34 @@ function planQuote({L,S,M,V,C,E,T,B,A,H,D,U,W,R,shape,spread,spot,loads,x,y,curr
    const distance=Math.abs(i-A)+Math.abs(j-H)
    if(!best||score<best.score-1e-7||Math.abs(score-best.score)<1e-7&&distance<best.distance)best={...a,score,distance}
  }
- return {chosen,best,v,c,required:c+t,cap:base.hi,exposure:[x-A,y-H]}
+ return {chosen,best,v,c,required:c+t,cap:base.hi,exposure:[x-A,y-H],targetYuan:targetLi*v}
 }
 if(typeof module!=='undefined')module.exports=planQuote
 
 </script><script>function setupProfit(by,qty,read,refresh,parseHours){
  const box=by('mgrPlan')
  box.innerHTML=`<summary>按目标利润反推报价与风险</summary>
- <p>内部试算，沿用上方电量和分时曲线。一次按一个月测算，典型日请先折算整月。金额同含税口径，不代表财务净利。单价单位为元/兆瓦时。</p>
+ <div class="pp-goal"><label for="ppT">每度目标利润（厘/度）</label>
+ <input id="ppT" type="number" min="0" step="any" inputmode="decimal" placeholder="例如 15">
+ <span id="ppMonthly" aria-live="polite"></span></div>
+ <p>1 厘/度 = 0.001 元/度 = 1 元/MWh。按整月电量计算，单价用厘/度，费用总额用元。利润为同口径含税试算，未扣未填费用。</p>
  <label>采购风险假设<select id="ppOpen"><option value="manual">自填采购联动比例</option><option value="spot">无锁价压力测试（成本 100% 跟随现货）</option></select></label>
  <p id="ppHint" hidden>采购基准仍用填入的购电成本，现货涨跌全额传导。零售现货权重最多 40%，仍有至少 60% 敞口。实际日前、实时偏差与分摊可能改变结果。</p>
  <div class="mgrNumbers">`+[
- ['C','加权购电成本',''],['E','其他费用合计（元）',0],['T','目标月利润（元）',''],['B','额外风险准备（元/兆瓦时）',0],
+ ['C','加权购电成本（厘/度）',''],['E','其他费用合计（元）',0],['B','额外风险准备（厘/度）',0],
  ['A','采购跟随中长期指数（%）',''],['H','采购跟随现货（%）',''],['D','中长期上下波动 ±',30],['U','现货上下波动 ±',100],['W','批发月均上下波动 ±',20]
  ].map(([k,name,val])=>'<label>'+name+'<input type="number" step="any" id="pp'+k+'" value="'+val+'"></label>').join('')+
  `<label>达标要求<select id="ppR"><option value="base">基准月达标</option><option value="stress">所有压力情景达标</option></select></label></div>
- <details><summary>按 24 小时采购成本细算</summary><textarea id="ppCurve" placeholder="可选，填满 24 项后替代加权购电成本"></textarea></details>
+ <details><summary>按 24 小时采购成本细算（厘/度）</summary><textarea id="ppCurve" placeholder="可选，填满 24 项后替代加权购电成本"></textarea></details>
  <p>采购占比填成本对同一指数的实际敏感度，锁死的采购按固定部分算。剩余视为不联动。其他费用含尚未计入的手续费、偏差、服务等。波动幅度是示例，可改。</p>
  <div id="ppOut" aria-live="polite"></div>`
  return function draw(q){
   const out=by('ppOut')
+  const targetLi=qty('ppT')
+  const valid=Number.isFinite(targetLi)&&targetLi>=0
+  by('ppMonthly').textContent=!valid?'请填非负数，可填小数':!q?'录入电量后换算月利润':
+   '按 '+q.volume.toLocaleString('zh-CN')+' 度，目标月利润 '+(targetLi*q.volume/1000).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})+' 元'
+  if(q)q.plan=null
   const open=read('ppOpen')==='spot'
   by('ppHint').hidden=!open
   for(const k of ['A','H']){
@@ -770,21 +808,22 @@ if(typeof module!=='undefined')module.exports=planQuote
   by('ppC').disabled=!!read('ppCurve')
   if(!q){out.textContent='请先补全电量和有效报价。';return}
   try{
-   const obj=Object.fromEntries([...'CETBAHDUW'].map(k=>[k,qty('pp'+k)]))
+   const obj=Object.fromEntries([...'CEBAHDUW'].map(k=>[k,qty('pp'+k)]))
    if(read('ppCurve'))obj.C=parseHours(read('ppCurve')).reduce((a,n,i)=>a+n*q.loads[i]/q.volume,0)
    if(!q.market)throw Error('请填写批发市场用电侧月结算均价，以核对上下限。')
    const R=read('ppR')==='stress'
-   const {best,chosen:a,v,c,cap,required,exposure}=planQuote({...obj,L:q.longAvg,S:q.spotAvg,M:q.market,V:q.volume,R,shape:qty('mgrShape'),spread:q.spread,spot:q.spot,loads:q.loads,x:q.x,y:q.y,current:q.price})
+   const {best,chosen:a,v,c,cap,required,exposure}=planQuote({...obj,targetLi,L:q.longAvg,S:q.spotAvg,M:q.market,V:q.volume,R,shape:qty('mgrShape'),spread:q.spread,spot:q.spot,loads:q.loads,x:q.x,y:q.y,current:q.price})
+   q.plan={best,chosen:a,required}
    const f=n=>n.toFixed(2),pct=k=>[k.x,k.y,k.z].join(' / ')+' %'
-   const money=val=>'<b class="'+(val<0?'negative':'positive')+'">'+f(val)+' 元</b>'
-   const equation=[['购电均价',obj.C],['其他费用 / 电量',obj.E/v],['目标利润 / 电量',obj.T/v],['风险准备',obj.B],['所需结算均价',required]]
+   const money=val=>'<b class="'+(val<0?'negative':'positive')+'">'+f(val/v)+' 厘/度</b>（'+f(val)+' 元）'
+   const equation=[['购电均价',obj.C],['每度其他费用',obj.E/v],['每度目标利润',targetLi],['风险准备',obj.B],['所需结算均价',required]]
      .map(([label,amount],i)=>'<div><span>'+label+'</span><b>'+f(amount)+'</b></div>').join('')
    const card=(k,id,title)=>'<div class="planPick"><b>'+title+'　'+pct(k)+'</b><p>固定目标均价 <strong>'+f(k.F)+'</strong>　套餐均价 '+f(k.p)+'（返还前）<br>基准利润 '+money(k.profit)+'　最差利润 '+money(k.bad*v)+'</p><button type="button" id="'+id+'">应用该方案</button></div>'
    const same=a.ok&&best&&a.x===best.x&&a.y===best.y
-   out.innerHTML='<div class="wb-equation">'+equation+'</div><p>上方价格单位为元/MWh，电量按 '+f(v)+' MWh 计算。当前报价基准利润 '+money(a.baseProfit)+'，压力最低 '+money(a.now)+'。综合成本 '+f(c)+'，月度上限 '+f(cap)+'。</p>'+
-    '<p>中长期、现货各单独上涨 10 时，限价前月利润分别变化 '+exposure.map(n=>f(n*v/10)).join('、')+' 元。负数表示上涨时受损，可提高对应零售权重并降低固定占比，反之亦然。</p>'+
+   out.innerHTML='<div class="wb-equation">'+equation+'</div><p>上方各项单位均为厘/度。当前报价基准利润 '+money(a.baseProfit)+'，压力最低 '+money(a.now)+'。综合成本 '+f(c)+'，月度上限 '+f(cap)+'。</p>'+
+    '<p>中长期、现货各单独上涨 10 厘/度时，限价前每度利润分别变化 '+exposure.map(n=>f(n/10)).join('、')+' 厘。负数表示上涨时受损，可提高对应零售权重并降低固定占比，反之亦然。</p>'+
     '<p>下列顺序为中长期 / 现货 / 固定。利润未扣风险准备，达标要求已含准备。</p>'+
-    (a.ok?(same?'':card(a,'ppApply','保持当前比例')):'<p>当前组合受限价约束，目标含准备仍差 '+f(a.gap)+' 元。仅提高固定价无法解决。</p>')+
+    (a.ok?(same?'':card(a,'ppApply','保持当前比例')):'<p>当前组合受限价约束，目标含准备仍差 '+f(a.gap/v)+' 厘/度（'+f(a.gap)+' 元）。仅提高固定价无法解决。</p>')+
     (best?card(best,'ppBest',same?'当前比例已是本次推荐组合':R?'压力达标且基准报价最低':'基准达标且最差利润最高'):'<b>所测组合均无法达标。请复核采购成本、目标或风险敞口。</b>')+
     '<p>按 1 个百分点遍历 441 组权重。三项价格分别取下跌、持平、上涨交叉测试，固定曲线和电量不变，逐情景重算月限价。极端组合不是概率预测。应用后核对执行月份，导出不含内部利润。</p>'
    for(const [id,k] of [['ppApply',a],['ppBest',best]])if(by(id))by(id).onclick=()=>{
@@ -951,11 +990,11 @@ const wbCharts = (() => {
    if(changed)paths.push([a.prices,'#96a3b8','4 5',1.8])
    if(avgCost)paths.push([avgCost,blue])
    paths.push([s.prices,teal])
-   bars=s.loads;unit='元/MWh';labels='24 小时套餐价、采购成本与电量'
+   bars=s.loads;unit='厘/度';labels='24 小时套餐价、采购成本与电量'
   }else if(tab===1){
    keys=chip(teal,'盈利','bar')+chip(red,'亏损','bar')
-   if(changed&&a.margins){paths.push([a.margins.map((v,i)=>v*a.loads[i]/1000),'#8b97a8','4 4',1.6]);keys+=chip('#8b97a8','基准利润','dash')}
-   bars=actualProfit||[];unit='元';labels='各时段对全月利润的贡献'
+   if(changed&&a.margins){paths.push([a.margins.map((v,i)=>a.loads[i]?v:0),'#8b97a8','4 4',1.6]);keys+=chip('#8b97a8','基准每度利润','dash')}
+   bars=s.margins?.map((v,i)=>s.loads[i]?v:0)||[];unit='厘/度';labels='各时段每度利润（厘/度）'
   }else{
    keys=chip('#8996ac','原用电量','dash')+chip(purple,'移峰后用电量')
    paths=[[a.loads,'#8996ac','4 4',2],[s.loads,purple]]
@@ -996,7 +1035,7 @@ const wbCharts = (() => {
    if(tip){
     tipEl.innerHTML='<b>'+hour(i)+':00 – '+hour(i+1)+':00</b>'+
      (tab===2?'原电量　'+n(a.loads[i],0)+' 度<br>':'套餐价　'+n(s.prices[i])+'<br>采购价　'+n(avgCost?.[i])+'<br>')+
-     '用电量　'+n(s.loads[i],0)+' 度<br>利润　　'+signed(actualProfit?.[i],2)+' 元'
+     '用电量　'+n(s.loads[i],0)+' 度<br>每度利润　'+signed(s.loads[i]?s.margins?.[i]:null,2)+' 厘<br>该时段合计　'+signed(actualProfit?.[i],2)+' 元'
     tipEl.style.left=Math.max(0,Math.min(w-tipEl.offsetWidth,x(i)+(x(i)>w*.5?-tipEl.offsetWidth-10:10)))+'px'
    }
   }
@@ -1006,18 +1045,19 @@ const wbCharts = (() => {
  function risk(data,shock,target){
   const el=by('wbRisk'),w=el.clientWidth||410,h=198,l=48,r=16,t=20,b=h-27
   if(data.scenario.profit==null){el.innerHTML='<div class="wb-blank">请先补全采购和费用数据</div>';return}
-  const series=data.curve,vals=series.map(v=>v.profit)
+  const mwh=data.scenario.volume/1000
+  const series=data.curve,vals=series.map(v=>v.profit/mwh)
   const {y,ticks}=scale(vals,h,t,h-b,4),x=v=>l+(v+200)*(w-l-r)/400
-  const z=y(0),p=data.scenario.profit
+  const z=y(0),p=data.scenario.profit/mwh
   let out='<defs><clipPath id="wbPlus">'+rect(l,0,w-l,z,'#fff')+'</clipPath><clipPath id="wbMinus">'+rect(l,z,w-l,h-z,'#fff')+'</clipPath></defs>'
   ticks.forEach(v=>out+=line(l,y(v),w-r,y(v),v===0?'#9eacbd':'#e0e8ed',v===0?'':'3 4')+text(l-6,y(v)+4,number(v),'end'))
-  const d='M'+series.map(v=>x(v.shock)+','+y(v.profit)).join(' L')
+  const d='M'+series.map((v,i)=>x(v.shock)+','+y(vals[i])).join(' L')
   for(const [id,color] of [['wbPlus',teal],['wbMinus',red]])out+='<g clip-path="url(#'+id+')"><path d="'+d+' L'+x(200)+','+z+' L'+x(-200)+','+z+' Z" fill="'+color+'" opacity=".1"/><path fill="none" d="'+d+'" stroke="'+color+'" stroke-width="2.6"/></g>'
   for(const v of [-200,-100,0,100,200])out+=text(x(v),h-7,signed(v))
-  if(target>0&&y(target)>t&&y(target)<b)out+=line(l,y(target),w-r,y(target),orange,'5 4')+text(w-r,y(target)-5,'目标','end',orange)
+  if(target>=0&&y(target)>=t&&y(target)<=b)out+=line(l,y(target),w-r,y(target),orange,'5 4')+text(w-r,y(target)-5,'目标 '+target+' 厘','end',orange)
   for(const v of data.breakevens)out+=circle(x(v),z,'#223853',4.5)
   out+=line(x(shock),t,x(shock),b,'#637587','3 4')+circle(x(shock),y(p),p<0?red:teal,5.8)
-  el.innerHTML=svg(w,h,out,'现货变化与月利润，拖动调整现货价差')
+  el.innerHTML=svg(w,h,out,'现货变化与每度利润，拖动调整现货价差')
   return e=>Math.max(-200,Math.min(200,Math.round(((e.clientX-el.getBoundingClientRect().left-l)/(w-l-r)*400-200))))
  }
  return {hourly,risk,n,signed,hour,number}
@@ -1080,24 +1120,33 @@ const wbCharts = (() => {
    ${range('wbX','中长期',20,40,40,'%','x')}
    ${range('wbY','现货',20,40,20,'%','y')}
    <div class="wb-locked"><span>固定价占比</span><b id="wbZ"></b></div>
-   <div class="wb-fields">${field('wbFixed','固定价（元/MWh）','min="0"') }${field('wbSpread','价差（元/MWh）','min="1" max="4"')}</div>
+   <div class="wb-fields">${field('wbFixed','固定价（厘/度）','min="0"') }${field('wbSpread','价差（厘/度）','min="1" max="4"')}</div>
    <div class="wb-row wb-mini"><span>采购联动</span>${btn('wbSetCost','调整成本 '+icon('go'),'link')}</div>
    <div id="wbCostState"></div>
   </section>
   <section class="wb-box" id="wbAdjust">
     ${heading('wave','情景模拟',btn('wbReset',icon('reset')+'归零','link'))}
     <div class="wb-shocks">${[-50,0,50,100].map(v=>btn('wbShock'+v,v?signed(v):'基准','')).join('')}</div>
-    ${range('wbShock','现货变动',-200,200,0,' 元/MWh') }
+    ${range('wbShock','现货变动',-200,200,0,' 厘/度') }
     ${range('wbMove','晚峰移至午间',0,100,0,'%','purple')}
     <small>18–22 时移至 11–15 时，总电量不变</small>
-    ${range('wbLong','中长期变动',-100,100,0,' 元/MWh') }
-    ${range('wbMarket','批发月均变动',-100,100,0,' 元/MWh') }
+    ${range('wbLong','中长期变动',-100,100,0,' 厘/度') }
+    ${range('wbMarket','批发月均变动',-100,100,0,' 厘/度') }
     <div id="wbMobileResult"></div>
     <small>情景变化仅用于试算，不改客户报价单。</small>
   </section>
  </aside>
  <div class="wb-main">
   <div id="wbKpi" class="wb-kpi"></div>
+  <section class="wb-box wb-profit-bar">
+   <div class="wb-profit-options">
+    <label for="wbTarget">目标利润</label>
+    <div class="wb-li-field"><input id="wbTarget" type="number" inputmode="decimal" step="any" min="0" placeholder="自填"><span>厘/度</span></div>
+    <div id="wbPresets">${[5,10,15,20,30].map(v=>btn('wbLi'+v,v+'厘')).join('')}</div>
+   </div>
+   <div id="wbEstimate"></div>
+   ${btn('wbToPlan','查看反推 '+icon('go'),'link')}
+  </section>
   <section class="wb-box wb-primary">
     ${heading('sim','24 小时模拟曲线',segments('wbTabs',['量价对比','分时利润','移峰对比']))}
     <div class="wb-row wb-legendrow"><div id="wbLegend"></div>${btn('wbCSV','明细 '+icon('download'),'link')}</div>
@@ -1107,14 +1156,14 @@ const wbCharts = (() => {
   </section>
   <div class="wb-pair">
    <section class="wb-box">
-    ${heading('profit','现货涨跌与月利润')}
+    ${heading('profit','现货涨跌与每度利润')}
     <div class="wb-break" id="wbBreak"></div>
     <div id="wbRisk" title="拖动曲线调整现货变动"></div>
-    <small>横轴为现货变动（元/MWh），纵轴为利润（元）。可拖动选点。</small>
+    <small>横轴为现货变动，纵轴为每度利润，单位均为厘/度。可拖动选点。</small>
    </section>
    <section class="wb-box" id="wbMatrixPanel">
     ${heading('dot','权重组合热力图')}
-    <div class="wb-break">当前情景月利润（万元） · 点击切换组合</div>
+    <div class="wb-break">当前情景每度利润（厘/度） · 点击切换组合</div>
     <div id="wbMatrix"></div>
     <small>保持固定单价和价差，余量自动计入固定权重。</small>
    </section>
@@ -1189,7 +1238,7 @@ const wbCharts = (() => {
    vec[0]+=1000000-sum(vec)
    const spotMean=sum(vec.map((v,i)=>historicalSpot[i]*v/1e6))
    const preset={mgrLoadMode:'hour',mgrHours:vec.join(' '),mgrName:label+'（示例）',mgrStart:'2027-03',mgrEnd:'2027-03',mgrMarket:410,
-    mgrBillPeriod:'模拟月用电 100 万度',ppC:(spotMean+8).toFixed(2),ppE:2000,ppT:20000,ppOpen:'spot',mgrFixed:430,mgrSpread:4,mgrLong:420}
+    mgrBillPeriod:'模拟月用电 100 万度',ppC:(spotMean+8).toFixed(2),ppE:2000,ppT:20,ppOpen:'spot',mgrFixed:430,mgrSpread:4,mgrLong:420}
    for(const [id,val] of Object.entries(preset))by(id).value=val
    by('mgrProfile').value='uniform'
  }
@@ -1204,6 +1253,19 @@ const wbCharts = (() => {
  by('wbProfile').onchange=e=>change(e.target.value)
  by('wbOwn').onclick=()=>{change(demo()?'own':by('wbProfile').value);if(!demo())go('wbInputTitle')}
  by('wbRestore').onclick=()=>change(profile,true)
+ const setGoal=value=>{by('ppT').value=value;refresh()}
+ by('wbTarget').oninput=e=>setGoal(e.target.value)
+ for(const v of [5,10,15,20,30])by('wbLi'+v).onclick=()=>setGoal(v)
+ by('wbToPlan').onclick=()=>{plan.open=true;go(q?.plan?'ppOut':'wbGoalTitle')}
+ function syncGoal(){
+   const target=quantity('ppT'),valid=Number.isFinite(target)&&target>=0
+   if(document.activeElement!==by('wbTarget'))by('wbTarget').value=read('ppT')
+   for(const v of [5,10,15,20,30])by('wbLi'+v).setAttribute('aria-pressed',String(v===target))
+   const monthly=valid&&q?'月目标 '+n(target*q.volume/1000,2)+' 元':''
+   const chosen=q?.plan?.chosen
+   const result=!valid?'请填非负数，可填小数':!q?'录入月电量后换算':!chosen?'补齐成本和市场参数':chosen.ok?'当前比例需报固定价 '+n(chosen.F)+' 厘/度':'当前比例无法达标'
+   by('wbEstimate').textContent=[monthly,result].filter(Boolean).join(' · ')
+ }
  function mix(x,y){
    by('mgrX').value=x;by('mgrY').value=y;by('mgrCustom').checked=true
    refresh()
@@ -1219,12 +1281,12 @@ const wbCharts = (() => {
  function step(){
   stop()
   // Begin each walkthrough from reproducible inputs, independently of ordinary editing.
-  if(lesson===0){loadExample();lesson=1;tab=1;index=19;refresh();return}
+  if(lesson===0){const goal=quantity('ppT');loadExample();if(goal>=0)by('ppT').value=goal;lesson=1;tab=1;index=19;refresh();return}
   if(lesson===1){lesson=2;resetShock();by('wbShock').value=50;tab=0;refresh();return}
   if(lesson===2){lesson=3;mix(20,40);return}
   if(lesson===3){lesson=4;by('wbMove').value=30;tab=2;recalc();return}
   if(lesson===4){
-   lesson=5;resetShock();tab=0;by('ppT').value=20000;by('ppR').value='base';refresh();plan.open=true;go('wbLastLesson');return
+   lesson=5;resetShock();tab=0;by('ppR').value='base';refresh();plan.open=true;go('wbLastLesson');return
   }
   if(lesson===5){by('ppBest')?.click();return}
   change(profile,true)
@@ -1248,14 +1310,14 @@ const wbCharts = (() => {
    lessonPanel.hidden=lesson!==5
    if(lesson===5){
      by('wbFinish').disabled=!by('ppBest')
-     by('wbLastText').textContent=by('ppBest')?'把目标月利润 '+n(quantity('ppT'),0)+' 元分摊到 '+n(s.volume/1000,1)+' MWh，再加到单位成本上。下方显示达到目标所需的固定价和压力情景利润。':'当前条件下无可用推荐。查看下方提示，或返回曲线重新演练。'
+     by('wbLastText').textContent=by('ppBest')?'目标 '+read('ppT')+' 厘/度，按 '+n(s.volume,0)+' 度折合每月 '+n(quantity('ppT')*s.volume/1000)+' 元。下方显示达到目标所需的固定价和压力情景利润。':'当前条件下无可用推荐。查看下方提示，或返回曲线重新演练。'
    }
    const rows=[
     ['跟着示例学报价','从 '+examples[profile][0]+'开始。用 100 万度月电量，试算现货上涨、调整权重和移峰后的收益。','开始演练'],
     ['1 / 5　找出亏损时段',lossHint+'红柱亏损，绿柱盈利。点选柱子查看每小时的采购价与套餐价。','现货涨 50'],
-    ['2 / 5　看现货风险','现货变动 '+signed(quantity('wbShock'))+' 元/MWh，采购跟随 '+read('ppH')+'%，零售跟随 '+(q?.y??'—')+'%。与同一报价基准相比，月利润变化 '+signed(diff)+' 元。','改为 20 / 40 / 40'],
+    ['2 / 5　看现货风险','现货变动 '+signed(quantity('wbShock'))+' 厘/度，采购跟随 '+read('ppH')+'%，零售跟随 '+(q?.y??'—')+'%。与同一报价基准相比，月利润变化 '+signed(diff)+' 元。','改为 20 / 40 / 40'],
     ['3 / 5　调整权重','现货占比 '+(q?.y??'—')+'%，采购与零售相差 '+n(Math.abs(quantity('ppH')-q?.y),1)+' 个百分点。基准利润 '+n(a?.profit,0)+' 元，当前情景利润 '+n(s?.profit,0)+' 元。','晚峰移走 30%'],
-    ['4 / 5　试试移峰','把 '+n(s?.shifted,0)+' 度从晚间移到午间，同一价格下月利润变化 '+signed(moved)+' 元。下一步恢复原电量和基准价格，按目标月利润 2 万元反推。','查看反推方案'],
+    ['4 / 5　试试移峰','把 '+n(s?.shifted,0)+' 度从晚间移到午间，同一价格下月利润变化 '+signed(moved)+' 元。下一步恢复原电量和基准价格，按填写的每度目标利润反推。','查看反推方案'],
     ['5 / 5　反推并应用','核对建议的固定价和三项权重，再应用基准达标方案。点击返回曲线可继续模拟。','应用推荐方案'],
     ['演练完成','当前基准月利润 '+n(a?.profit,2)+' 元。再试一个现货涨幅，或切换到自己的账单。','再练一次']
    ]
@@ -1291,9 +1353,9 @@ const wbCharts = (() => {
   const s=lastData?.scenario,a=lastData?.base,p=s?.profit
   const change=(key,d=2)=>s?.[key]==null?'待填采购信息':('较基准 '+signed(s[key]-a[key],d))
   by('wbKpi').innerHTML=kpi('bolt','月用电量',n(s?s.volume/10000:null,2),'万度',s?.shifted?'移峰 '+n(s.shifted,0)+' 度':read('mgrLoadMode')==='hour'?'24 小时电量':'峰平谷分解')+
-   kpi('pay','套餐结算均价',n(s?.sell),'元/MWh',s?.adjustment?'限价调整 '+signed(s.adjustment,2):s?(q.market?change('sell'):'未计月度限价'):'待核对')+
-   kpi('meter','采购均价',n(s?.cost),'元/MWh',change('cost'))+
-   kpi('profit','模拟月利润',n(p,0),'元',change('profit',0),tone(p))
+   kpi('pay','套餐结算均价',n(s?.sell),'厘/度',s?.adjustment?'限价调整 '+signed(s.adjustment,2):s?(q.market?change('sell'):'未计月度限价'):'待核对')+
+   kpi('meter','采购均价',n(s?.cost),'厘/度',change('cost'))+
+   kpi('profit','每度利润',n(p==null?null:p*1000/s.volume),'厘/度',p==null?'待填采购信息':'月利润 '+n(p,2)+' 元',tone(p))
  }
  function readHour(i,tip=false){
   index=i
@@ -1304,7 +1366,7 @@ const wbCharts = (() => {
   hover?.point(i,tip)
   const money=s.margins?s.margins[i]*s.loads[i]/1000:null
   const cell=(label,v,cls='')=>'<div><small>'+label+'</small><b class="'+cls+'">'+v+'</b></div>'
-  by('wbHourRead').innerHTML=cell('用电量 · 度',n(s.loads[i],0))+cell('套餐价',n(s.prices[i]))+cell('采购成本',n(s.costs?.[i]))+cell('现货价',n(s.spot[i]))+cell('当月该时段利润 · 元',signed(money,0),tone(money))
+  by('wbHourRead').innerHTML=cell('用电量 · 度',n(s.loads[i],0))+cell('套餐价',n(s.prices[i]))+cell('采购成本',n(s.costs?.[i]))+cell('现货价',n(s.spot[i]))+cell('利润 · 厘/度',signed(s.loads[i]?s.margins?.[i]:null,2),tone(money))
  }
  const changed=()=>shockValues().some(Boolean)
  function drawCharts(){
@@ -1323,15 +1385,15 @@ const wbCharts = (() => {
    for(const x of w)for(const y of w){
     const p=F+(L-F)*x/100+(S-F)*y/100+q.spread
     const sell=market?Math.min(market*1.1,Math.max(market*.85,p)):p
-    cells.push({x,y,v:(sell-s.cost)*s.volume/1000-quantity('ppE')})
+    cells.push({x,y,v:sell-s.cost-quantity('ppE')*1000/s.volume})
    }
    const lo=Math.min(...cells.map(c=>c.v)),hi=Math.max(...cells.map(c=>c.v))
    el.innerHTML='<span>长↓ 现→</span>'+w.map(v=>'<span>'+v+'%</span>').join('')+cells.map(({x,y,v},i)=>{
     const t=hi-lo>.001?(v-lo)/(hi-lo):.5,pos=v>=0
     const shade=(pos?t:1-t)
     const bg=pos?'hsl(169 50% '+(94-56*shade)+'%)':'hsl(8 67% '+(96-43*shade)+'%)'
-    const label='中长期 '+x+'%，现货 '+y+'%，固定 '+(100-x-y)+'%，利润 '+n(v,2)+' 元'
-    return (i%5?'':'<span>'+x+'%</span>')+'<button type="button" style="background:'+bg+';color:'+(shade>.74?'white':pos?'#064d49':'#7a291b')+'" aria-pressed="'+(x===q.x&&y===q.y)+'" data-x="'+x+'" data-y="'+y+'" title="'+label+'" aria-label="'+label+'">'+n(v/10000,2)+'</button>'
+    const label='中长期 '+x+'%，现货 '+y+'%，固定 '+(100-x-y)+'%，利润 '+n(v,2)+' 厘/度，月利润 '+n(v*s.volume/1000,2)+' 元'
+    return (i%5?'':'<span>'+x+'%</span>')+'<button type="button" style="background:'+bg+';color:'+(shade>.74?'white':pos?'#064d49':'#7a291b')+'" aria-pressed="'+(x===q.x&&y===q.y)+'" data-x="'+x+'" data-y="'+y+'" title="'+label+'" aria-label="'+label+'">'+n(v,2)+'</button>'
    }).join('')
  }
  by('wbMatrix').onclick=e=>{const b=e.target.closest('button');if(b)mix(+b.dataset.x,+b.dataset.y)}
@@ -1357,12 +1419,12 @@ const wbCharts = (() => {
    const {scenario:s,breakevens:be}=lastData
    lastData.transferImpact=costs?s.profit-WBsim.calculate({...params,peakShift:0}).scenario.profit:null
    by('wbCostState').textContent=costs?('采购端现货 '+H+'%　中长期 '+A+'%'):'待填采购参数'
-   by('wbBreak').textContent=!costs?'缺少采购数据':be.length?'月利润为零时，现货变动 '+be.map(v=>signed(v,1)).join('、')+' 元/MWh':'±200 元/MWh 内无盈亏交点'
-   by('wbSources').textContent=(demo()?'示例按合成负荷折算 100 万度，初始采购均价取该负荷加权历史现货价加 8 元/MWh，其他费用 2,000 元。':'电量来源为'+q.curve+'。')+
-    '现货采用'+q.spotSource+'，中长期为'+(read('mgrLongCurve')?'逐时参考价':n(q.longAvg)+' 元/MWh')+'。'+
+   by('wbBreak').textContent=!costs?'缺少采购数据':be.length?'月利润为零时，现货变动 '+be.map(v=>signed(v,1)).join('、')+' 厘/度':'±200 厘/度 内无盈亏交点'
+   by('wbSources').textContent=(demo()?'示例按合成负荷折算 100 万度，初始采购均价取该负荷加权历史现货价加 8 厘/度，其他费用 2,000 元。':'电量来源为'+q.curve+'。')+
+    '现货采用'+q.spotSource+'，中长期为'+(read('mgrLongCurve')?'逐时参考价':n(q.longAvg)+' 厘/度')+'。'+
     (read('ppCurve')?'逐时采购成本取自填曲线。':'逐时采购成本由加权成本按采购联动比例叠加各小时现货、中长期相对均价的偏移估算。')+
     '情景保持固定曲线不变，移峰对 18–22 时各小时按比例扣减，均分至 11–15 时。量价图显示限价前套餐价。'+
-    (q.market?'限价按月批发均价的 85%–110% 试算，当前均价 '+n(q.market+deltaMarket)+'，套餐限价前 '+n(s.raw)+'，调整 '+signed(s.adjustment,2)+' 元/MWh。':'未填批发月均价，暂不计限价。')+
+    (q.market?'限价按月批发均价的 85%–110% 试算，当前均价 '+n(q.market+deltaMarket)+'，套餐限价前 '+n(s.raw)+'，调整 '+signed(s.adjustment,2)+' 厘/度。':'未填批发月均价，暂不计限价。')+
     '分时利润按电量摊入限价差和其他费用。模拟利润未扣风险准备、未计峰谷浮动及未录入的费用，仅作单月试算。'
    drawCharts();drawMatrix()
   }catch(e){
@@ -1373,9 +1435,9 @@ const wbCharts = (() => {
   by('wbNotice').hidden=!msg;by('wbNotice').textContent=msg
   by('wbPlay').disabled=by('wbCSV').disabled=!lastData
   const profit=lastData?.scenario.profit
-  by('wbMobileResult').textContent=profit==null?'':'模拟月利润 '+n(profit,0)+' 元，较基准 '+signed(profit-lastData.base.profit)+' 元'
+  by('wbMobileResult').textContent=profit==null?'':'利润 '+n(profit*1000/q.volume)+' 厘/度，月利润 '+n(profit,2)+' 元'
   by('wbMobileResult').className=tone(profit)
-  showKpis();lessonText()
+  syncGoal();showKpis();lessonText()
  }
  function stop(){
   clearInterval(timer);timer=null
@@ -1398,8 +1460,8 @@ const wbCharts = (() => {
  by('wbCSV').onclick=()=>{
    if(!lastData)return
    const {base:a,scenario:s}=lastData
-   const rows=[['小时起点','基准电量kWh','模拟电量kWh','模拟中长期价','模拟现货价','固定价','模拟套餐价(限价前)','采购成本','月限价调整单价','分时利润元','中长期%','现货%','固定%','价差','单价单位']]
-   for(let i=0;i<24;i++)rows.push([hour(i)+':00',a.loads[i],s.loads[i],s.long[i],s.spot[i],s.fixed[i],s.prices[i],s.costs?.[i],s.adjustment,s.margins?s.margins[i]*s.loads[i]/1000:null,q.x,q.y,q.z,q.spread,'元/MWh'])
+   const rows=[['小时起点','基准电量kWh','模拟电量kWh','模拟中长期价','模拟现货价','固定价','模拟套餐价(限价前)','采购成本','月限价调整单价','每度利润(厘/度)','分时利润元','中长期%','现货%','固定%','价差','单价单位']]
+   for(let i=0;i<24;i++)rows.push([hour(i)+':00',a.loads[i],s.loads[i],s.long[i],s.spot[i],s.fixed[i],s.prices[i],s.costs?.[i],s.adjustment,s.loads[i]?s.margins?.[i]:null,s.margins?s.margins[i]*s.loads[i]/1000:null,q.x,q.y,q.z,q.spread,'厘/度'])
    const url=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(row=>row.map(v=>typeof v==='number'?Number(v.toFixed(6)):v).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}))
    const aLink=document.createElement('a');aLink.href=url;aLink.download=(demo()?'示例-':'')+'内部模拟逐时明细.csv';aLink.click();setTimeout(()=>URL.revokeObjectURL(url),20000)
  }
@@ -1483,16 +1545,16 @@ const wbCharts = (() => {
       <section class="card">
         <h2>固定价与套餐比例</h2>
         <div class="mgrNumbers">
-          <label>固定分时目标均价（元/兆瓦时）<input id="mgrFixed" type="number" min="0" step="0.01" inputmode="decimal" value="430" required></label>
-          <label>浮动价差（元/兆瓦时）<input id="mgrSpread" type="number" min="1" max="4" step="0.01" inputmode="decimal" value="4"></label>
+          <label>固定分时目标均价（厘/度）<input id="mgrFixed" type="number" min="0" step="0.01" inputmode="decimal" value="430" required></label>
+          <label>浮动价差（厘/度）<input id="mgrSpread" type="number" min="1" max="4" step="0.01" inputmode="decimal" value="4"></label>
         </div>
-        <p>填写固定部分的均价。中长期、现货、固定三项加权，另加全电量价差 1～4 元/兆瓦时。默认值仅为演示。</p>
-        <div class="mgrNumbers"><label>中长期参考均价（元/兆瓦时）<input id="mgrLong" type="number" value="420" step="any"></label><label>月度批发市场用电侧结算均价（元/兆瓦时，选填）<input id="mgrMarket" type="number" min="0.01" step="any" inputmode="decimal" placeholder="填写后试算限价返还"></label></div>
+        <p>填写固定部分的均价。中长期、现货、固定三项加权，另加全电量价差 1～4 厘/度。默认值仅为演示。</p>
+        <div class="mgrNumbers"><label>中长期参考均价（厘/度）<input id="mgrLong" type="number" value="420" step="any"></label><label>月度批发市场用电侧结算均价（厘/度，选填）<input id="mgrMarket" type="number" min="0.01" step="any" inputmode="decimal" placeholder="填写后试算限价返还"></label></div>
         <details><summary>调整分时曲线或现货参考</summary>
           <label>固定分时幅度（%）<input id="mgrShape" type="number" min="0" max="100" value="0" step="any" inputmode="decimal"></label>
           <p>沿现货参考曲线定形，按客户电量校准到目标均价。填 0 可让 24 个小时同价。</p>
           
-          <label>中长期分时参考价（元/兆瓦时）<textarea id="mgrLongCurve" placeholder="24 项，留空时用上方中长期参考均价"></textarea></label><label>24 小时现货参考价（元/兆瓦时）<textarea id="mgrSpot" rows="3" placeholder="留空时采用原系统的 2026 年 1–10 月历史参考曲线"></textarea></label>
+          <label>中长期分时参考价（厘/度）<textarea id="mgrLongCurve" placeholder="24 项，留空时用上方中长期参考均价"></textarea></label><label>24 小时现货参考价（厘/度）<textarea id="mgrSpot" rows="3" placeholder="留空时采用原系统的 2026 年 1–10 月历史参考曲线"></textarea></label>
         </details>
         <fieldset class="mgrTierSet">
           <legend>套餐比例（内部示例）</legend>
@@ -1501,10 +1563,10 @@ const wbCharts = (() => {
               <span class="tierName"><input type="radio" name="mgrTier" value="${tier}" required ${tier === 4 ? 'checked' : ''}>第 ${tier} 档</span>
               <span>中长期 ${x}%<br>现货 ${y}%<br>固定 ${z}%</span>
               <span class="mgrBar" aria-hidden="true"><span style="width:${y}%"></span></span>
-              <small>套餐均价变动 ±${y} 元/兆瓦时</small>
+              <small>套餐均价变动 ±${y} 厘/度</small>
               <b id="mgrTierPrice${tier}" class="mgrTierPrice">待计算</b>
             </label>`).join('')}</div>
-          <p>以上波动值以各小时现货价同幅涨跌 100 元/兆瓦时、用电曲线及其他价格不变为例。</p>
+          <p>以上波动值以各小时现货价同幅涨跌 100 厘/度、用电曲线及其他价格不变为例。</p>
         <label><input type="radio" id="mgrCustom" name="mgrTier" value="6" style="width:auto"> 自定义权重（固定占比自动补足）</label>
 <div class="mgrNumbers"><label>中长期 20–40%<input id="mgrX" type="number" value="40"></label><label>现货 20–40%<input id="mgrY" type="number" value="20"></label></div>
 </fieldset><details id="mgrPlan" open></details>
@@ -1582,7 +1644,7 @@ const wbCharts = (() => {
     const spread = read('mgrSpread') === '' ? 0 : quantity('mgrSpread');
     if (!(target >= 0 && Number.isFinite(target))) throw Error('请输入非负固定分时目标均价。');
     if (!(shape >= 0 && shape <= 100)) throw Error('固定分时幅度须在 0%～100%。');
-    if (!(spread >= 1 && spread <= 4)) throw Error('浮动价差请填 1～4 元/兆瓦时。');
+    if (!(spread >= 1 && spread <= 4)) throw Error('浮动价差请填 1～4 厘/度。');
     const market = read('mgrMarket') === '' ? null : quantity('mgrMarket');
     if (market !== null && !(market > 0 && Number.isFinite(market))) throw Error('批发结算均价须大于零，或留空。');
     const spotSource = read('mgrSpot') ? '自填逐时参考' : '2026年1–10月历史实时参考';
@@ -1760,16 +1822,16 @@ const wbCharts = (() => {
     const rate = price => (price / 1000).toFixed(4);
     drawPlan(q);by('mgrResultText').textContent = (q.customer ? q.customer + ' · ' : '') + (q.tier?'第 '+q.tier+' 档':'自定义')+'（中长期 '+q.x+'% / 现货 '+q.y+'% / 固定 '+q.z+'%）' +
       '｜套餐参考均价 ' + rate(q.price) + ' 元/度｜固定分时均价 ' +
-      q.fixedAvg.toFixed(2) + ' 元/兆瓦时';
+      q.fixedAvg.toFixed(2) + ' 厘/度';
     const base = q.price * q.volume / 1000;
     const delta = q.y * q.volume / 1000;
     const cap = q.market === null ? null : Math.max(q.market * 0.85, Math.min(q.market * 1.10, q.price));
     q.limit = cap === null ? '月度限价待实际结算核定' : '按填入的批发月均 ' + q.market.toFixed(2) +
-      ' 元/兆瓦时，限价返还后参考 ' + rate(cap) + ' 元/度';
-    by('mgrScenario').textContent = '参考电能量费 ' + format(base) + ' 元。现货同幅涨跌 100 元/兆瓦时时，' +
+      ' 厘/度，限价返还后参考 ' + rate(cap) + ' 元/度';
+    by('mgrScenario').textContent = '参考电能量费 ' + format(base) + ' 元。现货同幅涨跌 100 厘/度时，' +
       '套餐价为 ' + rate(q.price - q.y) + '～' + rate(q.price + q.y) + ' 元/度，电能量费变动约 ±' +
       format(delta) + ' 元（按参考用电量，限价返还前）。' + q.limit + '。';
-    by('mgrPeriods').innerHTML = '<table><thead><tr><th scope="col">时段</th><th scope="col">用电量（度）</th><th scope="col">加权现货（元/兆瓦时）</th></tr></thead><tbody>' +
+    by('mgrPeriods').innerHTML = '<table><thead><tr><th scope="col">时段</th><th scope="col">用电量（度）</th><th scope="col">加权现货（厘/度）</th></tr></thead><tbody>' +
       q.segments.map(({label,kwh,price}) => '<tr><th scope="row">' + label + '</th><td>' + format(kwh) +
         '</td><td>' + (price === null ? '—' : price.toFixed(2)) + '</td></tr>').join('') + '</tbody></table>';
     by('mgrFixedList').replaceChildren(...q.fixed.map((price, hour) => {
